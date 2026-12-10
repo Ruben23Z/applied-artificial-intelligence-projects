@@ -1,3 +1,26 @@
+"""
+Módulo de teste da Parte 3 com o problema das rainhas
+
+O enunciado pede um módulo de teste em cada entrega. Este faz duas coisas.
+
+Primeiro confirma a avaliação com os valores do slide 18 da Parte 4. Se estes
+números batem certo, a contagem das diagonais e o sinal negativo estão bem.
+
+Depois corre os cinco algoritmos 30 vezes cada, sempre com as mesmas sementes,
+para que os resultados se possam repetir. Para cada algoritmo mostra quantas
+vezes chegou a uma solução, o valor médio, o melhor valor e o esforço médio,
+medido pelas chamadas a avaliar. São os resultados que o slide 11 da Parte 5
+manda olhar: a qualidade da solução e o tempo que custou.
+
+O Hill-Climbing base resolve poucas vezes porque fica preso em máximos locais
+(Parte 4, slide 21). O reinício e o Simulated Annealing saem desses máximos,
+um porque recomeça noutra zona do espaço e o outro porque aceita às vezes
+estados piores.
+
+Correr a partir da pasta Raciocinio Automatico 51388:
+    python -m testes.testes_rainhas
+"""
+
 import random
 
 from algoritmos.hill_climbing import HillClimbing
@@ -9,6 +32,7 @@ from problema.problema_rainhas import ProblemaRainhas
 
 
 def verificar(descricao, obtido, esperado):
+    """Compara um valor obtido com o esperado e escreve OK ou FALHA."""
     if obtido == esperado:
         print("OK   ", descricao)
         return True
@@ -17,6 +41,8 @@ def verificar(descricao, obtido, esperado):
 
 
 def testar_exemplo_slides():
+    """Confirma a avaliação e os sucessores com os estados do slide 18 da Parte 4
+    e uma solução conhecida para 8 rainhas."""
     estado_fixo = (7, 3, 3, 1, 3, 7, 1, 5)
     problema = ProblemaRainhas(8, estado_fixo)
     estado = problema.estado_inicial()
@@ -53,6 +79,16 @@ def testar_exemplo_slides():
 
 
 def correr(nome, algoritmo, repeticoes=30):
+    """Corre o algoritmo várias vezes, cada uma com a sua semente, e escreve o resumo.
+
+    Args:
+        nome: nome que aparece na linha do resultado.
+        algoritmo: função que recebe o problema e devolve o estado final.
+        repeticoes: quantas execuções fazer.
+
+    Returns:
+        A última solução encontrada, ou None se nenhuma execução chegou a uma.
+    """
     sucessos = 0
     valores = []
     esforco = []
@@ -63,6 +99,7 @@ def correr(nome, algoritmo, repeticoes=30):
         problema = ProblemaRainhas(8)
         estado = algoritmo(problema)
 
+        # O esforço é lido antes da avaliação final, que não faz parte da procura
         esforco.append(problema.avaliacoes)
         valores.append(problema.avaliar(estado))
 
@@ -80,6 +117,11 @@ def correr(nome, algoritmo, repeticoes=30):
 
 
 def temperatura(t):
+    """Arrefecimento exponencial T(t) = T(0) * k^t com T(0) = 100 e k = 0.99,
+    os valores do caixeiro viajante na Parte 5, slide 7. Com a temperatura alta
+    o algoritmo explora mais e com ela baixa aproveita o que já encontrou, como o
+    epsilon na política epsilon-greedy da Parte 2. Soma 0.001 para que T nunca
+    chegue a zero e o cálculo e^(delta_E / T) não divida por zero."""
     return 100 * 0.99 ** t + 0.001
 
 
