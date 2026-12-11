@@ -33,11 +33,7 @@ class SimulatedAnnealing:
 
     def iniciar(self, problema, f_t, t_max):
         """Aplica o Simulated Annealing de t igual a 0 até t_max e devolve o estado final
-        Args:
-            problema: problema de otimização a resolver.
-            f_t: função de arrefecimento que dá a temperatura T no instante t.
-            t_max: último instante de tempo, que limita o número de iterações.
-        """
+        f_t dá a temperatura em cada t"""
         self.estado = problema.estado_inicial()
         self.valor_estado = problema.avaliar(self.estado)
         for t in range(t_max + 1):

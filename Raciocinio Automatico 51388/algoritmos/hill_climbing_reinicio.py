@@ -23,11 +23,7 @@ class HillClimbingReinicio:
         self.hill_climbing = HillClimbing()
 
     def iniciar(self, problema, max_reinicios):
-        """Corre o Hill-Climbing até max_reinicios vezes e devolve a primeira solução ou o melhor estado obtido
-        Args:
-            problema: problema de otimização com estado inicial aleatório.
-            max_reinicios: número máximo de execuções do Hill-Climbing.
-        """
+        """Corre o Hill-Climbing até max_reinicios vezes e devolve a primeira solução ou o melhor estado obtido"""
         self.melhor_estado = None
         self.valor_melhor_estado = float("-inf")
 

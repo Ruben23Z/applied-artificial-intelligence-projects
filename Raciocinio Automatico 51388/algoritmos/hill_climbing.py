@@ -25,9 +25,8 @@ class HillClimbing:
     def iniciar(self, problema):
         """Sobe pelo melhor sucessor até nenhum melhorar o valor e devolve o estado final"""
         self.estado = problema.estado_inicial()
-        # O valor inicial é menos infinito para que a primeira transição seja sempre aceite, e se o estado não tiver
-        # sucessores o ciclo termina logo.
         self.valor_estado = float("-inf")
+
         while True:
             self.sucessores = problema.sucessores(self.estado)
             self.novo_estado = max(self.sucessores, key=problema.avaliar, default=None)
